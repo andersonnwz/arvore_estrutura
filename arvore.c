@@ -20,3 +20,72 @@ void descricaoopcao(){
     return;
 }
 
+
+int calcular (NoArvore *raiz, int *erro){
+    if (raiz == NULL){
+        return 0;
+    }
+    if (isdigit ((unsigned char) raiz->valor)){
+        return raiz->valor - '0';
+    }
+
+    int esq = calcular (raiz->esq, erro);
+    int dir = calcular (raiz->dir, erro);
+
+    if (raiz->valor == '+'){
+        return esq + dir;
+    }
+    else if (raiz->valor == '-'){
+        return esq - dir;
+    }
+    else if (raiz->valor == '*'){
+        return esq * dir;
+    }
+    else{
+        if (dir == 0){
+            *erro = 1;
+            return 0;
+        }
+        return esq / dir;
+    }
+}
+
+void mostrarInfixa (NoArvore *raiz){
+    if (raiz != NULL){
+        if (!isdigit ((unsigned char) raiz->valor)){
+            printf ("(");
+        }
+        mostrarInfixa (raiz->esq);
+        printf ("%c", raiz->valor);
+        mostrarInfixa (raiz->dir);
+        if (!isdigit ((unsigned char) raiz->valor)){
+            printf (")");
+        }
+    }
+}
+
+void mostrarPrefixa (NoArvore *raiz){
+    if (raiz != NULL){
+        printf ("%c ", raiz->valor);
+        mostrarPrefixa (raiz->esq);
+        mostrarPrefixa (raiz->dir);
+    }
+}
+
+void mostrarPosfixa (NoArvore *raiz){
+    if (raiz != NULL){
+        mostrarPosfixa (raiz->esq);
+        mostrarPosfixa (raiz->dir);
+        printf ("%c ", raiz->valor);
+    }
+}
+
+void liberar (NoArvore *raiz){
+    if (raiz != NULL){
+        liberar (raiz->esq);
+        liberar (raiz->dir);
+        free (raiz);
+    }
+}
+
+

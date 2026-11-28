@@ -42,4 +42,14 @@ bool lernumIn(char temp);
 void calculoInfixo(int i, char temp[500], caracterconta *atual, conta *c);
 void Infixo();
 
+NoArvore* criarNo (char valor);
+int calcular (NoArvore *raiz, int *erro);
+void mostrarInfixa (NoArvore *raiz);
+void mostrarPrefixa (NoArvore *raiz);
+void mostrarPosfixa (NoArvore *raiz);
+void liberar (NoArvore *raiz);
+
+NoArvore* montarArvore (char *exp);
+void Posfixo ();
+
 #endif

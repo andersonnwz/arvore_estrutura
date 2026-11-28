@@ -16,6 +16,7 @@ int main(){
         break;
         case 2:
             printf("\nNotacao Pos-fixa selecionada\nInsira sua conta\n>>  ");
+            Posfixo();
         break;
         case 3:
             descricaoopcao();

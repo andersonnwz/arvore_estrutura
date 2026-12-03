@@ -66,7 +66,11 @@ void calculoInfixo(int i, char temp[500], caracterconta *atual, conta *c) {
 }
 
 void Infixo() {
-    char temp[500];
+    char *temp = (char *) malloc(100 * sizeof(char));
+    if (temp == NULL) {
+        printf("Erro ao alocar memoria para a expressao.\n");
+        return;
+    }
     conta c;
 
     iniciarcontaInfiso(&c);
@@ -76,4 +80,5 @@ void Infixo() {
     }
 
     liberar_lista(c.comeco);
+    free(temp);
 }

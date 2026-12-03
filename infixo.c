@@ -27,11 +27,8 @@ bool lernumIn(char temp) {
     return isdigit((unsigned char)temp);
 }
 
-void calculoInfixo(int i, char temp[500], caracterconta *atual, conta *c) {
+void calculoInfixo(int i, char *temp, caracterconta *atual, conta *c) {
     if (temp[i] == '\0') {
-        if (c->fim != NULL && i > 0) {
-            c->fim->Caracter = temp[i - 1];
-        }
         return;
     }
 
@@ -65,6 +62,12 @@ void calculoInfixo(int i, char temp[500], caracterconta *atual, conta *c) {
     calculoInfixo(i + 1, temp, atual, c);
 }
 
+float calcularArvore(NoArvore *raiz) {
+    if (raiz == NULL) {
+        return 0;
+    }
+}
+
 void Infixo() {
     char *temp = (char *) malloc(100 * sizeof(char));
     if (temp == NULL) {
@@ -75,9 +78,13 @@ void Infixo() {
 
     iniciarcontaInfiso(&c);
 
-    if (scanf(" %499[^\n]", temp) == 1) {
+    if (scanf(" %99[^\n]", temp) == 1) {
         calculoInfixo(0, temp, c.comeco, &c);
     }
+
+    NoArvore *raiz = montarArvoreInfixa(&c);
+    float resultado = calcularArvore(raiz);
+    printf("Resultado: %.2f\n", resultado);
 
     liberar_lista(c.comeco);
     free(temp);

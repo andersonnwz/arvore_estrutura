@@ -66,6 +66,7 @@ float calcularArvore(NoArvore *raiz) {
     if (raiz == NULL) {
         return 0;
     }
+    //falta completar a funcao calcularArvore
 }
 
 void Infixo() {
@@ -88,4 +89,5 @@ void Infixo() {
 
     liberar_lista(c.comeco);
     free(temp);
+    //verificar depois se a vazamento de memoria
 }

@@ -1,11 +1,28 @@
 #include "arvore.h"
 
+
+bool lernumIn(char temp) {
+    return isdigit((unsigned char)temp);
+}
+
+NoArvore* montarArvoreInfixa(conta *c) {
+    return NULL;   
+}
+
 caracterconta* criar_no(char c) {
     caracterconta *novo = (caracterconta *)malloc(sizeof(caracterconta));
-    if (novo != NULL) {
-        novo->Caracter = c;
-        novo->proxCaracter = NULL;
+    if (novo == NULL) {
+        printf("Erro de Alocacao de memoria\n");
+        return NULL;
     }
+    novo->Caracter = c;
+    novo->Enum = lernumIn(c);
+    if (novo->Enum) {
+        novo->numero = c - '0';
+    } else {
+        novo->numero = 0;
+    }
+    novo->proxCaracter = NULL;
     return novo;
 }
 
@@ -23,17 +40,13 @@ void iniciarcontaInfiso(conta *containteira) {
     containteira->fim = NULL;
 }
 
-bool lernumIn(char temp) {
-    return isdigit((unsigned char)temp);
-}
-
-void calculoInfixo(int i, char *temp, caracterconta *atual, conta *c) {
+void LercontaInfixo(int i, char *temp, caracterconta *atual, conta *c) {
     if (temp[i] == '\0') {
         return;
     }
 
     if (temp[i] == ' ') {
-        calculoInfixo(i + 1, temp, atual, c);
+        LercontaInfixo(i + 1, temp, atual, c);
         return;
     }
 
@@ -55,11 +68,25 @@ void calculoInfixo(int i, char *temp, caracterconta *atual, conta *c) {
             c->fim = novo;
         }
 
-        calculoInfixo(i + 1, temp, novo, c);
+        LercontaInfixo(i + 1, temp, novo, c);
         return;
     }
+    LercontaInfixo(i + 1, temp, atual, c);
+}
 
-    calculoInfixo(i + 1, temp, atual, c);
+void juntarNums(caracterconta *uni, conta *c) {
+    if (uni == NULL) return;
+    caracterconta *prox = uni->proxCaracter;
+    if (uni->Enum && prox != NULL && prox->Enum) {
+        uni->numero = uni->numero * 10 + prox->numero;
+        uni->proxCaracter = prox->proxCaracter;
+        if (c->fim == prox) c->fim = uni;
+        free(prox);
+        juntarNums(uni, c);
+        return;
+    }
+    juntarNums(prox, c);
+    return;
 }
 
 float calcularArvore(NoArvore *raiz) {
@@ -80,7 +107,8 @@ void Infixo() {
     iniciarcontaInfiso(&c);
 
     if (scanf(" %99[^\n]", temp) == 1) {
-        calculoInfixo(0, temp, c.comeco, &c);
+        LercontaInfixo(0, temp, c.comeco, &c);
+        juntarNums(c.comeco, &c);
     }
 
     NoArvore *raiz = montarArvoreInfixa(&c);

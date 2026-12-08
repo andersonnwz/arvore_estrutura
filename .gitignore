@@ -9,3 +9,22 @@ simulador
 a.out
 *.bin
 *.o
+
+Windows (PowerShell / CMD)
+Para compilar todos os ficheiros .c da pasta e gerar o executável:
+
+PowerShell
+gcc main.c infixo.c arvore.c posfixo.c -o teste.exe
+Para executar:
+
+PowerShell
+.\teste.exe
+Linux (Terminal / Bash)
+Para compilar todos os ficheiros .c da pasta e gerar o executável:
+
+Bash
+gcc main.c infixo.c arvore.c posfixo.c -o teste
+Para executar:
+
+Bash
+./teste

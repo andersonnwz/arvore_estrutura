@@ -7,11 +7,15 @@
 #include <ctype.h>   
 #include <string.h>
 #include <stdbool.h>
+#include <math.h>
 
 typedef struct noArvore {   
     char valor;                               
     struct noArvore *esq;       
     struct noArvore *dir;  
+    char Caracter;
+    int numero;
+    bool Enum;
 } NoArvore;
 
 typedef struct pilha{
@@ -22,15 +26,17 @@ typedef struct pilha{
 }pilha;
 
 
-typedef struct caracterconta{
+typedef struct caracterconta {
     char Caracter;
+    int numero;
+    bool Enum;
     struct caracterconta *proxCaracter;
-}caracterconta;
-
+} caracterconta;
 typedef struct conta {                  
     caracterconta *comeco;
     caracterconta *fim; 
 } conta;
+
 
 
 void descricaoopcao();
@@ -39,9 +45,11 @@ caracterconta* criar_no(char c);
 void liberar_lista(caracterconta *inicio);
 void iniciarcontaInfiso(conta *containteira);
 bool lernumIn(char temp);
-void calculoInfixo(int i, char temp[500], caracterconta *atual, conta *c);
+void  LercontaInfixo(int i, char *temp, caracterconta *atual, conta *c);
+void juntarNums(caracterconta *uni, conta *c);
 void Infixo();
 
+NoArvore* montarArvoreInfixa(conta *c);
 NoArvore* criarNo (char valor);
 int calcular (NoArvore *raiz, int *erro);
 void mostrarInfixa (NoArvore *raiz);

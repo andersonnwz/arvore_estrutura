@@ -13,7 +13,7 @@ typedef struct noArvore {
     char valor;                               
     struct noArvore *esq;       
     struct noArvore *dir;  
-    char Caracter;
+
     int numero;
     bool Enum;
 } NoArvore;
@@ -27,7 +27,7 @@ typedef struct pilha{
 
 
 typedef struct caracterconta {
-    char Caracter;
+    char valor;                               
     int numero;
     bool Enum;
     struct caracterconta *proxCaracter;

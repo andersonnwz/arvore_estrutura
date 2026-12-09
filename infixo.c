@@ -5,8 +5,37 @@ bool lernumIn(char temp) {
     return isdigit((unsigned char)temp);
 }
 
+NoArvore* novoNo(bool Enum, int numero, char op, NoArvore *esq, NoArvore *dir) {
+    NoArvore *temp = (NoArvore *)malloc(sizeof(NoArvore));
+    if (temp == NULL) return NULL;
+    NoArvore *no=temp;
+    no->Enum = Enum;
+    no->valor=op;
+    no->numero = numero;
+    no->esq = esq;
+    no->dir = dir;
+    return no;
+}
+
 NoArvore* montarArvoreInfixa(conta *c) {
-    return NULL;   
+    caracterconta *p = c->comeco;
+    if (p == NULL || p->Enum==false) return NULL; 
+
+    NoArvore *raiz = novoNo(true, p->numero, 0, NULL, NULL);
+    p = p->proxCaracter;
+
+    // enquanto vier "+ número": o que já tem vira filho esquerdo
+    while (p != NULL && p->valor == '+' && p->proxCaracter != NULL && p->proxCaracter->Enum) {
+        NoArvore *dir = novoNo(true, p->proxCaracter->numero, 0, NULL, NULL);
+        raiz = novoNo(false, 0, '+', raiz, dir);
+        p = p->proxCaracter->proxCaracter;
+    }
+
+    if (p != NULL) { 
+        liberar(raiz);
+        return NULL;
+    }
+    return raiz;
 }
 
 caracterconta* criar_no(char c) {
@@ -15,7 +44,7 @@ caracterconta* criar_no(char c) {
         printf("Erro de Alocacao de memoria\n");
         return NULL;
     }
-    novo->Caracter = c;
+    novo->valor = c;
     novo->Enum = lernumIn(c);
     if (novo->Enum) {
         novo->numero = c - '0';
@@ -74,10 +103,12 @@ void LercontaInfixo(int i, char *temp, caracterconta *atual, conta *c) {
     LercontaInfixo(i + 1, temp, atual, c);
 }
 
+
 void juntarNums(caracterconta *uni, conta *c) {
     if (uni == NULL) return;
     caracterconta *prox = uni->proxCaracter;
-    if (uni->Enum && prox != NULL && prox->Enum) {
+    if (uni->Enum && prox != NULL && prox->Enum) 
+    {
         uni->numero = uni->numero * 10 + prox->numero;
         uni->proxCaracter = prox->proxCaracter;
         if (c->fim == prox) c->fim = uni;
@@ -89,12 +120,7 @@ void juntarNums(caracterconta *uni, conta *c) {
     return;
 }
 
-float calcularArvore(NoArvore *raiz) {
-    if (raiz == NULL) {
-        return 0;
-    }
-    //falta completar a funcao calcularArvore
-}
+
 
 void Infixo() {
     char *temp = (char *) malloc(100 * sizeof(char));
@@ -112,8 +138,7 @@ void Infixo() {
     }
 
     NoArvore *raiz = montarArvoreInfixa(&c);
-    float resultado = calcularArvore(raiz);
-    printf("Resultado: %.2f\n", resultado);
+    
 
     liberar_lista(c.comeco);
     free(temp);

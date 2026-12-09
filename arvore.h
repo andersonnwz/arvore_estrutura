@@ -12,8 +12,7 @@
 typedef struct noArvore {   
     char valor;                               
     struct noArvore *esq;       
-    struct noArvore *dir;  
-
+    struct noArvore *dir;    
     int numero;
     bool Enum;
 } NoArvore;

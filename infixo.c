@@ -120,8 +120,8 @@ void juntarNums(caracterconta *uni, conta *c) {
     return;
 }
 
-
-
+  
+ 
 void Infixo() {
     char *temp = (char *) malloc(100 * sizeof(char));
     if (temp == NULL) {

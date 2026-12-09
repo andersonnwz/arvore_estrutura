@@ -55,6 +55,7 @@ void mostrarInfixa (NoArvore *raiz);
 void mostrarPrefixa (NoArvore *raiz);
 void mostrarPosfixa (NoArvore *raiz);
 void liberar (NoArvore *raiz);
+NoArvore* expressao(caracterconta **p);   
 
 NoArvore* montarArvore (char *exp);
 void Posfixo ();
